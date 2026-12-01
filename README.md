@@ -30,10 +30,15 @@ Or, in Claude Code, as a plugin:
 | [`solumflow-kennisbank-interview`](skills/solumflow-kennisbank-interview/SKILL.md) | Fills the knowledge base: it reads the website and what is already written, interviews the owner in short rounds, sorts each answer into "Over ons bedrijf" (background the website chat may use) or "Intern" (the team only), and writes every topic as a draft to publish in the app. |
 | [`solumflow-projectinstructies`](skills/solumflow-projectinstructies/SKILL.md) | A block of instructions for a project in Claude or ChatGPT, so the project takes its knowledge about the business from the knowledge base, names its source, and writes what it learns back as a draft. |
 | [`solumflow-social-posts`](skills/solumflow-social-posts/SKILL.md) | Writes social media posts: it looks at the connected channels, what the team already planned and the media library, writes each post per platform within its limits, saves it as a draft in the person's name and offers it for approval. A manager schedules it in the app. |
+| [`solumflow-gohighlevel-documenten`](skills/solumflow-gohighlevel-documenten/SKILL.md) | Brings the documents and contracts of GoHighLevel's document builder over as they were: it reads them in the user's own logged-in Chrome, turns each one with a product list into an estimate and the rest into documents and contracts, and imports them through the MCP server with status, own number, lines, text, signers and the PDF. Nothing in GoHighLevel changes. |
 
 Ask the agent something like "zet SolumFlow op mijn website" or "bouw mijn
 webshop op SolumFlow" in the site's project folder, and the matching skill takes
 it from there.
+
+Moving from GoHighLevel? Bring the contacts, products and invoices over first,
+then ask "neem mijn documenten uit GoHighLevel over" with Chrome and the Claude
+extension at hand; the key of the MCP server needs `documents:write`.
 
 The two knowledge base skills and the social posts skill need the **online
 connector**, not the API key: they follow the rights of the person who
