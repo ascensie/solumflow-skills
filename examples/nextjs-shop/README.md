@@ -47,4 +47,4 @@ Put the slugs of your public fields in `FACET_FIELDS` (`lib/shop-config.ts`) to
 get filter links on the overview.
 
 To have an AI build your own shop from this pattern, install the
-[`solumflow-webshop`](../../skills/solumflow-webshop/SKILL.md) skill.
+[`solumflow-webshop`](../../plugins/solumflow/skills/solumflow-webshop/SKILL.md) skill.

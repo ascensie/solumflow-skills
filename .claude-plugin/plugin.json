@@ -1,7 +1,0 @@
-{
-  "name": "solumflow",
-  "description": "Skills for connecting a website to SolumFlow through the SolumFlow MCP server, for keeping its pages on SolumFlow's CMS, for filling and using its knowledge base, for drafting social posts for approval, and for bringing documents and contracts over from GoHighLevel.",
-  "version": "0.6.0",
-  "author": { "name": "SolumFlow" },
-  "homepage": "https://github.com/ascensie/solumflow-skills"
-}

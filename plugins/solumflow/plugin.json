@@ -1,0 +1,22 @@
+{
+	"$schema": "https://paradev.com/schemas/plugin/1.0.0.json",
+	"name": "solumflow",
+	"version": "0.7.0",
+	"description": "Skills for connecting a website to SolumFlow through its MCP server: setup, web shop, CMS, knowledge base, social posts, the client portal for Payload sites, and documents from GoHighLevel.",
+	"author": {
+		"name": "SolumFlow",
+		"url": "https://solumflow.com"
+	},
+	"homepage": "https://github.com/ascensie/solumflow-skills",
+	"repository": "https://github.com/ascensie/solumflow-skills",
+	"keywords": ["solumflow", "crm", "mcp", "website", "webshop", "cms"],
+	"extensions": {
+		"superset": {
+			"interface": {
+				"displayName": "SolumFlow",
+				"category": "Productivity",
+				"icon": "./assets/icon.png"
+			}
+		}
+	}
+}
