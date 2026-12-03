@@ -29,6 +29,7 @@ repository as a plugin source (Settings → Plugins, or
 
 | Skill | What it does |
 | --- | --- |
+| [`solumflow-koppelen`](plugins/solumflow/skills/solumflow-koppelen/SKILL.md) | Connects a project to one SolumFlow team through the online MCP server, with OAuth instead of an API key: a `.mcp.json` with only the team's address, sign-in with your own account, a check that the tools answer, and removal of an older connection with a key. |
 | [`solumflow-website-setup`](plugins/solumflow/skills/solumflow-website-setup/SKILL.md) | The basic setup: a menu with contact form, booking, chat widget, the hosting order page, visitor tracking and cookie banner. It sets the chosen parts up in SolumFlow and places them in the site's code. |
 | [`solumflow-webshop`](plugins/solumflow/skills/solumflow-webshop/SKILL.md) | A web shop in the site's own design: it fills the catalogue, sets up shipping, discounts and the revalidation webhook through the MCP server, builds the shop pages in a Next.js site with the SDK, and proves it with a test order. |
 | [`solumflow-cms-site`](plugins/solumflow/skills/solumflow-cms-site/SKILL.md) | A website whose pages live on SolumFlow's CMS: it connects a Next.js site (pages, menu, sitemap, the editor's preview, the webhook) with the SDK in the site's own design, and writes the pages as drafts through the MCP server for a person to publish in SolumFlow. |
