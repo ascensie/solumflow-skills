@@ -1,7 +1,7 @@
 {
   "name": "solumflow",
   "description": "Skills for connecting a website to SolumFlow through its MCP server: setup, web shop, CMS, knowledge base, social posts, the client portal for Payload sites, and documents from GoHighLevel.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "author": {
     "name": "SolumFlow"
   },
