@@ -17,6 +17,10 @@ The site never works out money. Every price, VAT amount, discount, shipping cost
 
 Read `references/rules-and-final-check.md` before you build. It has the rules with their reasons, and the check you run at the end.
 
+## The second idea: a build reads the catalogue once
+
+A build that asks SolumFlow for the catalogue in every worker slows SolumFlow down for every other shop. The site builds and tests against a local copy, taken once with `npx @solumflow-app/crm-client snapshot`, and the rule goes into the site's own `AGENTS.md` so the next agent in that repository keeps it too. `references/building-without-the-api.md` has the rule and the block you write; step 4 says when.
+
 ## Step 0: is everything there?
 
 1. **The MCP server.** Tools such as `check_shop_readiness`, `list_products` and `upsert_product` must exist (in Claude Code usually prefixed, such as `mcp__solumflow__check_shop_readiness`). If not, stop: the person adds the SolumFlow MCP server first (Settings → Integrations → API keys, the MCP card, paste the command in a terminal, restart). The shop needs a server key with the rights `shop:manage`, `cart:write`, `orders:write`, `orders:read` and `catalog:read`, and `catalog:write` for filling the catalogue. A tool that answers `forbidden` names the missing right: send them to make a key with it ticked.
@@ -69,6 +73,8 @@ Read `references/pages.md` for the code of every page. The pages:
 
 Plus one route that the cart and checkout talk to (`createShopRouteHandler`), and `app/sitemap.ts`.
 
+**Before the first build: building without the API.** Follow `references/building-without-the-api.md`: put `.solumflow/` in `.gitignore`, write the block into the site's `AGENTS.md` (create the file when it is missing) and make `CLAUDE.md` point to it, take the copy with `npx @solumflow-app/crm-client snapshot`, and from then on build, start and test with `SOLUMFLOW_SNAPSHOT=.solumflow/snapshot.json`. Never build in a loop against SolumFlow. A refusal for speed (`rate_limited`) means: read `details.help`, wait `Retry-After`, and do not ask again at once.
+
 Write a page for the general terms and the return policy on the site itself, and link it from the footer and from the checkout. Take the text from the owner; if they have none, make a clearly marked draft and tell them it needs their (or their lawyer's) review. Do not invent legal claims, delivery times or return periods.
 
 ## Step 5: search-engine basics
@@ -99,7 +105,7 @@ While Stripe is still in test mode:
 
 1. `check_shop_readiness`: no blockers left. Warnings are read one by one; "payments in test mode" is expected here.
 2. `run_test_order` with the owner's own e-mail address: it puts a product in a cart, picks postage, places the order, pays it with the Stripe test card and reads the order back until it is paid. It needs the rights `shop:manage`, `cart:write`, `orders:write` and `orders:read`. It refuses when the account is already live; then ask the owner to switch back to test mode, or to check with a real purchase by hand.
-3. Run the final check in `references/rules-and-final-check.md`: the greps and the build.
+3. Run the final check in `references/rules-and-final-check.md`: the greps and the build, from the local copy.
 
 **Never say the shop is ready until `run_test_order` has succeeded.** If it fails, read what it says, fix the cause, and run it again.
 
@@ -113,5 +119,6 @@ Short, in the person's language:
 
 - what is live on the site and which pages exist;
 - what you set up in SolumFlow (products, shipping, discounts, webhook);
+- that the site builds from a local copy, how many requests `snapshot` made, and that the rule is in the site's `AGENTS.md`;
 - the result of `check_shop_readiness` and of `run_test_order`;
 - what only the owner can do: connect Stripe or go live, fill the keys in the hosting environment, deploy, review the terms text.

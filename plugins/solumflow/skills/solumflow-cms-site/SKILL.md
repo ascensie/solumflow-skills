@@ -57,9 +57,13 @@ The rules that hold everywhere:
 
 ## Step 3: locally
 
-The site runs on this machine against SolumFlow (its dev environment or production, whichever the key is for). Two things work differently there:
+The site runs on this machine against SolumFlow (its dev environment or production, whichever the key is for).
 
-- **The webhook cannot reach `localhost`.** In development, read without caching (`revalidate: 0`, see `references/site-code.md`), or a page changed in SolumFlow shows only after a restart.
+**Before the first build: building without the API.** A build asks for every page, the menu and the settings in every worker, and a build in a loop slows SolumFlow down for every other site. Follow `references/building-without-the-api.md`: put `.solumflow/` in `.gitignore`, write the block into the site's `AGENTS.md` (create the file when it is missing) and make `CLAUDE.md` point to it, take the copy with `npx @solumflow-app/crm-client snapshot`, and from then on build, start and test with `SOLUMFLOW_SNAPSHOT=.solumflow/snapshot.json`. A refusal for speed (`rate_limited`) means: read `details.help`, wait `Retry-After`, and do not ask again at once.
+
+Two things work differently in development:
+
+- **The webhook cannot reach `localhost`.** In development, read without caching (`revalidate: 0`, see `references/site-code.md`), or a page changed in SolumFlow shows only after a restart. That is for `next dev` while you look at one page at a time; a build, `start` and a test run read the copy.
 - **The preview beside SolumFlow's editor shows the site that is online**, not this machine: a preview address is always `https`. To see a draft on the local site, take the preview link a saved draft answers with and open the same path and parameters on `http://localhost:<port>/cms-preview`.
 
 ## Step 4: write the pages as drafts
@@ -88,12 +92,13 @@ On a site that is not deployed yet, say that these come after the deploy.
 
 ## Step 6: check and report
 
-Run what the project already uses to check itself: the type check, the linter, the build. Fix what you broke. Open a page locally to see it drawn. Do not leave a server you started running.
+Run what the project already uses to check itself: the type check, the linter, the build. The build runs from the local copy: take it with `npx @solumflow-app/crm-client snapshot`, note how many requests it reports, and build with `SOLUMFLOW_SNAPSHOT=.solumflow/snapshot.json` in front. A build that stops on "is not in the local copy" means: run `snapshot` again, then build again. Check that `AGENTS.md` holds the block once and `CLAUDE.md` starts with `@AGENTS.md`. Fix what you broke. Open a page locally to see it drawn. Do not leave a server you started running.
 
 Then report briefly, in the person's language:
 
 - which pages the site draws from SolumFlow, and which blocks have the site's own design;
 - which pages you wrote as drafts, each with its address, and the preview links;
+- that the site builds from a local copy, how many requests `snapshot` made, and that the rule is in the site's `AGENTS.md`;
 - what still needs a person: publishing the drafts in SolumFlow, the keys in the hosting environment, the webhook and the preview address after deploy;
 - what the catalogue did not have, if anything.
 
